@@ -57,3 +57,31 @@ docker compose up --build
 pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 ```
+
+
+
+## Document tags
+
+Add up to 12 case-insensitive unique tags to a document from its library card. Select a tag chip to filter the library by that exact tag, and select it again to clear the filter. Text search also checks tags.
+
+| Request | Result |
+| --- | --- |
+| `PUT /api/documents/:id/tags` with `{"tags":["policy","review"]}` | Saves the trimmed tag list and returns the document ID and saved tags. |
+| `GET /api/documents?tag=policy` | Returns documents whose tags match `policy`, case-insensitively. |
+| Invalid tag list | HTTP 400. |
+| Unknown document ID | HTTP 404. |
+
+Each tag contains 1 to 32 characters. D1 stores the tags as JSON text in the additive `migrations/0002_document_tags.sql` migration. Apply it with `npx wrangler d1 migrations apply rag-system-db --remote`. This feature follows the use of document tags for archive organization and filtering described in [Paperless-ngx](https://docs.paperless-ngx.com/usage/).
+
+## Document passages
+
+A library card opens a paginated reader with source page, passage number, and extracted text. This reads the chunk text already stored during indexing and does not call the embedding or generation models.
+
+| Request | Result |
+| --- | --- |
+| `GET /api/documents/:id/passages?offset=0` | Up to eight passages ordered by chunk index. Each entry has `page_number`, `chunk_index`, and `content`. |
+| Next page | Pass the previous `nextOffset` as `offset`. The last page returns `nextOffset: null`. |
+| Invalid offset | HTTP 400. |
+| Unknown document ID | HTTP 404. |
+
+D1 uses `idx_reader_passages(document_id, chunk_index)` for passage lookups. Apply the migration with `npx wrangler d1 migrations apply rag-system-db --remote`. See [Paperless-ngx's document viewer](https://aws.try.ndx.digital.cabinet-office.gov.uk/walkthroughs/paperless-ngx/step-3/) for the source reading and search inspiration.

@@ -3,261 +3,241 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aura — Legal & Technical Document Intelligence (RAG)</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Aura — Hybrid Vector &amp; BM25 Document Intelligence (RAG)</title>
+    <link rel="stylesheet" href="utilities.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased text-[#0f172a] bg-[#f8fafc] selection:bg-[#c4f82a] selection:text-[#0f172a]">
-    
-    <!-- Top Neon Lime Stripe (OptimumSync Design Feature) -->
-    <div class="h-2 bg-[#c4f82a] w-full"></div>
-
-    <!-- Floating Pill Navbar -->
-    <header class="max-w-6xl mx-auto w-full px-4 sm:px-6 pt-5 pb-3 sticky top-0 z-50">
-        <nav class="bg-white/95 backdrop-blur-md rounded-full px-6 py-3 border border-slate-200/80 shadow-sm flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <a href="/" class="flex items-center space-x-2.5">
-                    <div class="h-8 w-8 rounded-lg bg-[#0f172a] flex items-center justify-center text-[#c4f82a] shadow-sm font-bold text-xs">
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                        </svg>
-                    </div>
-                    <span class="font-extrabold text-lg tracking-tight text-[#0f172a]">Aura</span>
-                    <span class="text-xs font-mono text-slate-400 pl-1 hidden sm:inline">/ LegalLens RAG</span>
-                </a>
-            </div>
-
-            <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-600">
-                <a href="#hero" class="text-[#0f172a] font-semibold">Corpus Overview</a>
-                <a href="#search" class="hover:text-[#0f172a] transition">Retrieval Studio</a>
-                <a href="#vault" class="hover:text-[#0f172a] transition">Knowledge Vault</a>
-                <a href="https://github.com/ShreeharshaNL/AI-document-QA-System-RAG" target="_blank" class="hover:text-[#0f172a] transition">GitHub Repo</a>
-            </div>
-
+    <header class="mast">
+        <nav>
+            <a class="brand" href="/">Aura</a>
+            <span>Hybrid RAG · Vectorize + FTS5</span>
             <div>
-                <a href="#search" class="btn-optimum-dark text-xs sm:text-sm">
-                    Query Studio
-                </a>
+                <a href="#vault">Documents</a>
+                <a href="#evaluation">Eval</a>
+                <a href="https://github.com/ShreeharshaNL/AI-document-QA-System-RAG">GitHub</a>
             </div>
         </nav>
     </header>
 
-    <!-- Main Container -->
     <main class="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 py-10 space-y-16">
-        
-        <!-- Hero Section (Spacious 2-Column OptimumSync Layout) -->
-        <section id="hero" class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
-            <!-- Left Column: Bold Headline & Stats -->
-            <div class="lg:col-span-7 space-y-8">
-                <div class="space-y-4">
-                    <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-[#0f172a] leading-[1.08]">
-                        Verifiable Legal Intelligence <span class="font-serif-italic font-normal text-slate-400">through</span> Dense Retrieval.
-                    </h1>
-                    <p class="text-lg sm:text-xl text-slate-600 font-normal leading-relaxed max-w-xl">
-                        Sub-second vector retrieval and citation-backed question answering over statutory Indian legal frameworks (LegalLens) and distributed microservice architectures with zero hallucinations.
-                    </p>
-                </div>
-
-                <!-- Stats Row (OptimumSync Clean Format) -->
-                <div class="flex items-center space-x-12 pt-2 font-sans">
-                    <div>
-                        <div class="text-4xl font-extrabold text-[#0f172a]">
-                            98.4<span class="text-blue-600">%</span>
-                        </div>
-                        <div class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mt-1">
-                            GROUNDING ACCURACY
-                        </div>
-                    </div>
-
-                    <div class="h-10 w-px bg-slate-200"></div>
-
-                    <div>
-                        <div class="text-4xl font-extrabold text-[#0f172a]">
-                            384<span class="text-blue-600">-D</span>
-                        </div>
-                        <div class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mt-1">
-                            DENSE EMBEDDINGS
-                        </div>
-                    </div>
-
-                    <div class="h-10 w-px bg-slate-200 hidden sm:block"></div>
-
-                    <div class="hidden sm:block">
-                        <div class="text-4xl font-extrabold text-[#0f172a]">
-                            0
-                        </div>
-                        <div class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mt-1">
-                            HALLUCINATIONS
-                        </div>
-                    </div>
+        <!-- Hero & Session Bar -->
+        <section id="hero" class="workspace-head">
+            <div>
+                <h1>Document questions</h1>
+                <p>Upload a PDF to a private or demo collection, ask conversational follow-ups with hybrid Vectorize + BM25 retrieval, and verify page-level citations or explicit abstentions.</p>
+                <div class="auth-bar" id="authBar">
+                    <span id="authStatusBadge" class="auth-pill">Guest (Public Demo Library)</span>
+                    <button type="button" id="demoLoginBtn" class="auth-btn">Demo sign-in</button>
+                    <button type="button" id="openAuthModalBtn" class="auth-btn">Account / Register</button>
+                    <button type="button" id="logoutBtn" class="auth-btn" hidden>Sign out</button>
                 </div>
             </div>
-
-            <!-- Right Column: Interactive Vertical Accordion (OptimumSync Component) -->
-            <div class="lg:col-span-5 space-y-3.5">
-                
-                <!-- Tab 1: Cyber Law & IT Act (Active by default) -->
-                <div id="tab-cyber" onclick="switchDomain('cyber')" class="accordion-hero-card p-6 cursor-pointer relative overflow-hidden transition-all duration-300">
-                    <div class="flex items-start justify-between">
-                        <h3 class="text-xl font-bold text-white tracking-tight">Cyber Law & IT Act 2000</h3>
-                        <div class="h-9 w-9 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white">
-                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                        </div>
-                    </div>
-                    <p class="text-sm text-slate-300 mt-3 leading-relaxed font-normal">
-                        Rigorous statutory issue detection over Section 66D (identity theft & online fraud impersonation) and Section 43 (unauthorized access to computer systems).
-                    </p>
-                    <div class="mt-4 pt-3 border-t border-white/20 text-xs font-bold tracking-wider uppercase text-[#c4f82a] flex items-center space-x-1.5 font-mono">
-                        <span>— STATUTORY CORPUS: LegalLens Cyber Series</span>
-                    </div>
-                </div>
-
-                <!-- Tab 2: Criminal Justice BNS -->
-                <div id="tab-criminal" onclick="switchDomain('criminal')" class="card-optimum p-5 cursor-pointer flex items-center justify-between hover:bg-slate-50 transition">
-                    <span class="text-base font-bold text-[#0f172a]">Criminal Justice (BNS 2023)</span>
-                    <div class="h-8 w-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                    </div>
-                </div>
-
-                <!-- Tab 3: Labor & Wage Regulation -->
-                <div id="tab-labor" onclick="switchDomain('labor')" class="card-optimum p-5 cursor-pointer flex items-center justify-between hover:bg-slate-50 transition">
-                    <span class="text-base font-bold text-[#0f172a]">Labor & Wage Regulation</span>
-                    <div class="h-8 w-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
-                    </div>
-                </div>
-
-                <!-- Tab 4: Distributed Systems & Sagas -->
-                <div id="tab-distributed" onclick="switchDomain('distributed')" class="card-optimum p-5 cursor-pointer flex items-center justify-between hover:bg-slate-50 transition">
-                    <span class="text-base font-bold text-[#0f172a]">Distributed Systems Specs</span>
-                    <div class="h-8 w-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
-                    </div>
-                </div>
-
-            </div>
+            <button id="openUploadModalBtn">Add a PDF</button>
         </section>
 
-        <!-- Search & QA Studio Section -->
+        <!-- Search & QA Studio -->
         <section id="search" class="card-optimum p-8 sm:p-10 space-y-6 shadow-sm border border-slate-200">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
                 <div>
-                    <h2 class="text-2xl font-bold text-[#0f172a] tracking-tight">Enterprise Dense Semantic Search</h2>
-                    <p class="text-sm text-slate-500 mt-1">Direct sub-50ms vector query against Cloudflare D1 with verified Llama 3.2 3B instruction synthesis.</p>
+                    <h2 class="text-2xl font-bold text-[#0f172a] tracking-tight">Ask a question</h2>
+                    <p class="text-sm text-slate-500 mt-1">Hybrid semantic + BM25 (RRF) search with cross-encoder reranking, streaming, and abstention guards.</p>
                 </div>
                 <span id="qaStatusBadge" class="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono">
-                    INDEX ACTIVE (384-D)
+                    Ready
                 </span>
             </div>
 
-            <!-- Search Form -->
+            <div class="rag-controls-grid">
+                <label class="scope">Search in <select id="scope"><option value="">All accessible documents</option></select></label>
+                <label class="scope">Collection <select id="collectionScope"><option value="">All collections</option></select></label>
+            </div>
+
             <form id="qaForm" class="space-y-4">
                 <div class="relative flex items-center">
-                    <input type="text" id="questionInput" required placeholder="Ask about IT Act 2000, BNS 2023, Consumer Protection, Code on Wages, or Saga compensations..." class="w-full bg-slate-50 border border-slate-200 focus:border-blue-600 rounded-2xl px-5 py-4 text-base text-[#0f172a] placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-blue-600/10 pr-36 transition shadow-inner">
+                    <input type="text" aria-label="Question" id="questionInput" required placeholder="Your question (supports follow-up turns)" class="w-full bg-slate-50 border border-slate-200 focus:border-blue-600 rounded-2xl px-5 py-4 text-base text-[#0f172a] placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-blue-600/10 pr-36 transition shadow-inner">
                     <button type="submit" id="submitQuestionBtn" class="btn-optimum-blue absolute right-2.5 top-2.5 bottom-2.5 text-sm flex items-center space-x-1.5 shadow-md">
-                        <span>Execute</span>
+                        <span>Ask</span>
                         <span>&rarr;</span>
                     </button>
                 </div>
 
+                <details class="rag-settings">
+                    <summary>Retrieval &amp; streaming options</summary>
+                    <div class="rag-settings-body">
+                        <label>Mode
+                            <select id="searchModeInput">
+                                <option value="hybrid" selected>Hybrid (Vector + BM25 RRF)</option>
+                                <option value="semantic">Semantic (Vectorize)</option>
+                                <option value="bm25">Lexical (FTS5 BM25)</option>
+                            </select>
+                        </label>
+                        <label>Top K
+                            <input type="number" id="topKInput" min="1" max="10" value="5">
+                        </label>
+                        <label>Min Score
+                            <input type="number" id="minScoreInput" min="0" max="1" step="0.02" value="0.42">
+                        </label>
+                        <label class="check-inline"><input type="checkbox" id="useRerankerInput" checked> Reranker</label>
+                        <label class="check-inline"><input type="checkbox" id="streamModeInput" checked> Stream SSE</label>
+                        <button type="button" id="resetConvBtn" class="auth-btn">New thread</button>
+                    </div>
+                </details>
+
                 <!-- Prompt Pills -->
                 <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 font-medium">
-                    <span class="text-slate-400 font-bold uppercase tracking-wider text-[11px]">Benchmark Prompts:</span>
-                    <button type="button" onclick="setQuery('How does LegalLens classify digital financial fraud under IT Act 2000 and BNS 2023?')" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
-                        Cybercrime: IT Act & BNS
-                    </button>
-                    <button type="button" onclick="setQuery('What compensating transaction occurs in the Saga workflow when inventory depletion happens?')" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
-                        Saga: Compensating Rollback
-                    </button>
-                    <button type="button" onclick="setQuery('How does LegalLens handle statutory precedence between Code on Wages 2019 and legacy laws?')" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
-                        Labor Law: Code on Wages
-                    </button>
-                    <button type="button" onclick="setQuery('How does the Redis adapter scale WebSocket broadcasts across distributed server nodes?')" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
-                        Redis Pub/Sub Scaling
-                    </button>
+                    <span class="text-slate-400 font-bold uppercase tracking-wider text-[11px]">Try a question</span>
+                    <button type="button" onclick="setQuery('When is the Juniper Reading Room open and closed?')" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Reading room hours</button>
+                    <button type="button" onclick="setQuery('How many days a week can employees work remotely and what are the core hours?')" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Remote work</button>
+                    <button type="button" onclick="setQuery('How long do customers have to return an unopened item and get a refund?')" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Return window</button>
+                    <button type="button" onclick="setQuery('What is the current share price of NVIDIA on NASDAQ?')" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Test abstention</button>
                 </div>
             </form>
 
-            <!-- Results Output -->
-            <div id="qaResultContainer" class="space-y-4 pt-2">
-                <!-- Answer populated dynamically -->
-            </div>
+            <div id="conversationHistory" class="space-y-3" hidden></div>
+            <div id="qaResultContainer" class="space-y-4 pt-2"></div>
         </section>
 
-        <!-- Dynamic Knowledge Vault (Zero Hardcoded Data) -->
+        <!-- Ingestion Job Banner -->
+        <section id="ingestionStatusCard" class="card-optimum p-5 space-y-2 border border-slate-200" hidden>
+            <div class="flex items-center justify-between text-sm font-mono">
+                <strong id="jobTitle">Async Queue Ingestion</strong>
+                <span id="jobStageBadge" class="px-2.5 py-0.5 rounded-full text-xs bg-amber-50 text-amber-800 border border-amber-300">QUEUED</span>
+            </div>
+            <div class="progress-track"><div id="jobProgressBar" class="progress-fill" style="width: 10%"></div></div>
+            <p id="jobDetails" class="text-xs text-slate-500 font-mono"></p>
+        </section>
+
+        <!-- Library Section -->
         <section id="vault" class="space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
                 <div>
-                    <h2 class="text-2xl font-bold text-[#0f172a] tracking-tight">Active Knowledge Corpus</h2>
-                    <p class="text-sm text-slate-500 mt-1">Live indexed statutory documents and architecture specs stored in Cloudflare D1 SQL.</p>
+                    <h2 class="text-2xl font-bold text-[#0f172a] tracking-tight">Library</h2>
+                    <p class="text-sm text-slate-500 mt-1">Public demo documents plus your strictly isolated private collections.</p>
                 </div>
-
-                <button id="openUploadModalBtn" class="btn-optimum-dark text-xs sm:text-sm flex items-center space-x-1.5 self-start sm:self-auto">
-                    <span>+</span>
-                    <span>Ingest Corpus Document</span>
-                </button>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" id="newCollectionBtn" class="auth-btn">+ Private collection</button>
+                    <button id="libraryUpload" class="btn-optimum-dark text-xs sm:text-sm flex items-center space-x-1.5 self-start sm:self-auto">
+                        <span>+</span>
+                        <span>Add document</span>
+                    </button>
+                </div>
             </div>
 
-            <!-- Documents Grid Loaded from /api/documents -->
-            <div id="documentsList" class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <!-- Loaded dynamically from D1 -->
+            <div class="list-search">
+                <label for="listQuery">Find a document</label>
+                <input type="search" id="listQuery" placeholder="Title, filename or collection" aria-controls="documentsList">
+                <span id="matchCount" role="status"></span>
             </div>
+            <div id="documentsList" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
         </section>
 
+        <!-- Evaluation Dashboard Section -->
+        <section id="evaluation" class="card-optimum p-8 space-y-5 border border-slate-200">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-[#0f172a] tracking-tight">RAG Evaluation Dashboard</h2>
+                    <p class="text-sm text-slate-500 mt-1">Measured metrics over 110 manually verified questions (retrieval, citations, faithfulness, abstention &amp; injection defense).</p>
+                </div>
+                <button type="button" id="runEvalBtn" class="btn-optimum-blue text-xs sm:text-sm">Run 110-Q evaluation</button>
+            </div>
+            <p id="evalStatusText" class="text-xs font-mono text-slate-500">Loading recorded evaluation runs…</p>
+            <div id="evalMetricsGrid" class="eval-grid"></div>
+        </section>
     </main>
 
-    <!-- Ingestion Modal -->
-    <div id="uploadModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <!-- Upload Modal -->
+    <dialog id="uploadModal" aria-label="Add document">
         <div class="bg-white border border-slate-200 rounded-3xl p-8 max-w-lg w-full space-y-5 shadow-2xl">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 class="font-bold text-xl text-[#0f172a]">Ingest Knowledge Corpus</h3>
-                <button id="closeUploadModalBtn" class="text-slate-400 hover:text-slate-700 text-2xl font-mono">&times;</button>
+                <h3 class="font-bold text-xl text-[#0f172a]">Add document</h3>
+                <button aria-label="Close" id="closeUploadModalBtn" class="text-slate-400 hover:text-slate-700 text-2xl font-mono">&times;</button>
             </div>
-
+            <p class="form-help">Signed-in uploads are stored in your private collection (isolated by JWT). PDFs up to 10 MB / 40 pages. <a href="/sample-library.pdf" download style="text-decoration:underline">Download practice PDF</a>.</p>
             <form id="uploadForm" class="space-y-4 text-sm">
                 <div class="space-y-1.5">
-                    <label class="text-slate-700 font-semibold">Document Title:</label>
-                    <input type="text" id="docTitleInput" required placeholder="e.g. California Consumer Privacy Act (CCPA)" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-900 focus:outline-none focus:border-blue-600">
+                    <label for="pdfFile">PDF file</label><input id="pdfFile" type="file" accept="application/pdf,.pdf">
+                    <label for="docTitleInput" class="text-slate-700 font-semibold">Title</label>
+                    <input type="text" id="docTitleInput" required placeholder="e.g. Internal Security Policy" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-900 focus:outline-none focus:border-blue-600">
                 </div>
-
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="docCollectionInput" class="text-slate-700 font-semibold">Collection</label>
+                        <select id="docCollectionInput" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-900"></select>
+                    </div>
+                    <div>
+                        <label for="docClassInput" class="text-slate-700 font-semibold">Category</label>
+                        <select id="docClassInput" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-900">
+                            <option value="ENGINEERING_SPEC">Engineering notes</option>
+                            <option value="STATUTORY_LAW">Law</option>
+                            <option value="REGULATORY_COMPLIANCE">Compliance</option>
+                            <option value="DISTRIBUTED_SYSTEMS">Distributed systems</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="chunkSizeInput" class="text-slate-700 font-semibold">Chunk tokens</label>
+                        <input type="number" id="chunkSizeInput" min="64" max="512" value="220" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-slate-900">
+                    </div>
+                    <div>
+                        <label for="chunkOverlapInput" class="text-slate-700 font-semibold">Overlap tokens</label>
+                        <input type="number" id="chunkOverlapInput" min="0" max="128" value="32" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-slate-900">
+                    </div>
+                </div>
                 <div class="space-y-1.5">
-                    <label class="text-slate-700 font-semibold">Domain / Classification:</label>
-                    <select id="docClassInput" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-900 focus:outline-none">
-                        <option value="STATUTORY_LAW">STATUTORY_LAW</option>
-                        <option value="REGULATORY_COMPLIANCE">REGULATORY_COMPLIANCE</option>
-                        <option value="DISTRIBUTED_SYSTEMS">DISTRIBUTED_SYSTEMS</option>
-                        <option value="ENGINEERING_SPEC">ENGINEERING_SPEC</option>
-                    </select>
+                    <label for="docContentInput" class="text-slate-700 font-semibold">Or paste text</label>
+                    <textarea id="docContentInput" rows="3" placeholder="Paste text to index..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-900 focus:outline-none focus:border-blue-600 font-sans"></textarea>
                 </div>
-
-                <div class="space-y-1.5">
-                    <label class="text-slate-700 font-semibold">Corpus Content:</label>
-                    <textarea id="docContentInput" required rows="6" placeholder="Paste legal text, regulatory statute, or technical architecture..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-900 focus:outline-none focus:border-blue-600 font-sans"></textarea>
-                </div>
-
+                <label class="check-inline"><input type="checkbox" id="asyncUploadInput" checked> Process asynchronously via Cloudflare Queue</label>
                 <div class="pt-4 border-t border-slate-100 flex items-center justify-end space-x-3">
                     <button type="button" id="cancelUploadBtn" class="px-5 py-2.5 rounded-full text-slate-500 hover:text-slate-900 font-medium transition">Cancel</button>
-                    <button type="submit" id="submitUploadBtn" class="btn-optimum-blue">
-                        Generate 384-D Embeddings &rarr;
-                    </button>
+                    <button type="submit" id="submitUploadBtn" class="btn-optimum-blue">Add document &rarr;</button>
                 </div>
             </form>
         </div>
-    </div>
+    </dialog>
 
-    <!-- Footer -->
-    <footer class="border-t border-slate-200 bg-white py-10 mt-16 text-center text-sm text-slate-500 font-sans">
-        <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center space-x-2">
-                <span class="font-extrabold text-[#0f172a]">Aura</span>
-                <span>&bull; Powered by Cloudflare D1 & Workers AI (Llama 3.2 3B & BGE-Small)</span>
+    <!-- Auth Modal -->
+    <dialog id="authModal" aria-label="Sign in or Register">
+        <div class="bg-white border border-slate-200 rounded-3xl p-8 max-w-md w-full space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="font-bold text-xl text-[#0f172a]">Account &amp; Private Collections</h3>
+                <button aria-label="Close" id="closeAuthModalBtn" class="text-slate-400 hover:text-slate-700 text-2xl font-mono">&times;</button>
             </div>
-            <div class="text-blue-600 font-semibold">Engineered by Shreeharsha N L &bull; rag.shreeharsha.online</div>
+            <form id="authForm" class="space-y-3 text-sm">
+                <div>
+                    <label for="authNameInput" class="font-semibold">Name (for new account)</label>
+                    <input id="authNameInput" type="text" placeholder="Your name" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                </div>
+                <div>
+                    <label for="authEmailInput" class="font-semibold">Email</label>
+                    <input id="authEmailInput" type="email" required placeholder="you@example.com" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                </div>
+                <div>
+                    <label for="authPasswordInput" class="font-semibold">Password (min 8 chars)</label>
+                    <input id="authPasswordInput" type="password" required minlength="8" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                </div>
+                <p id="authFormError" class="text-xs text-red-700 font-mono" hidden></p>
+                <div class="flex flex-wrap gap-2 pt-2 justify-end">
+                    <button type="button" id="registerBtn" class="auth-btn">Create private account</button>
+                    <button type="submit" id="loginSubmitBtn" class="btn-optimum-blue">Sign in</button>
+                </div>
+            </form>
         </div>
-    </footer>
+    </dialog>
+
+    <!-- Passages Reader Modal -->
+    <dialog id="recordDetail" aria-labelledby="recordName">
+        <header><div><p>Document passages</p><h2 id="recordName"></h2></div><form method="dialog"><button autofocus>Close</button></form></header>
+        <p id="recordStatus" role="status"></p>
+        <ol id="recordEntries"></ol>
+        <button type="button" id="recordMore" hidden>Show more</button>
+    </dialog>
+
+    <footer class="credits">Aura · Hybrid RAG Platform · Shreeharsha N L</footer>
 
     <script src="app.js"></script>
+    <script type="module" src="record-detail.js"></script>
 </body>
 </html>

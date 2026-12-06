@@ -17,6 +17,27 @@
       "database_id": "59af6f16-14ba-4516-a0c3-b7e827567c76"
     }
   ],
+  "vectorize": [
+    {
+      "binding": "VECTORIZE",
+      "index_name": "aura-rag-vectors"
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "queue": "aura-rag-ingest",
+        "binding": "INGEST_QUEUE"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "aura-rag-ingest",
+        "max_batch_size": 1,
+        "max_retries": 3
+      }
+    ]
+  },
   "ai": {
     "binding": "AI"
   },

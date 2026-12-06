@@ -9,14 +9,35 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_DB: rag_db
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: password
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d rag_db"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
     steps:
       - uses: actions/checkout@v4
-      - name: Set up Python
+      - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
       - name: Install dependencies
-        run: |
-          pip install pytest pypdf pydantic pydantic-settings fastapi
-      - name: Run tests
-        run: pytest
+        run: pip install -r requirements.txt
+      - name: Run Python unit, integration, security & 110-Q eval tests
+        env:
+          DATABASE_URL: postgresql+asyncpg://postgres:password@localhost:5433/rag_db
+        run: pytest -v tests/test_rag.py
+      - name: Run Edge Worker JS unit tests
+        run: node --test tests/test_worker.mjs
